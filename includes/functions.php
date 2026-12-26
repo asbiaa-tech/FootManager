@@ -24,6 +24,9 @@ function require_admin(): void {
         exit('Access denied. Admin privileges required.');
     }
 }
+function is_admin(): bool {
+    return ($_SESSION['user_role'] ?? '') === 'admin';
+}
 
 function csrf_token(): string {
     if (empty($_SESSION['csrf_token'])) {
