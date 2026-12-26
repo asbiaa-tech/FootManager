@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../config/database.php';
-require_login();
+require_admin();
 $error = '';
 $teams = $pdo->query('SELECT id, name FROM teams ORDER BY name')->fetchAll();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

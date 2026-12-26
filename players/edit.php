@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../config/database.php';
-require_login();
+require_admin();
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $stmt = $pdo->prepare('SELECT * FROM players WHERE id = ?'); $stmt->execute([$id]);
 $player = $stmt->fetch();

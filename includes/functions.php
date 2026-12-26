@@ -16,6 +16,15 @@ function require_login(): void {
     }
 }
 
+function require_admin(): void {
+    require_login();
+
+    if (($_SESSION['user_role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        exit('Access denied. Admin privileges required.');
+    }
+}
+
 function csrf_token(): string {
     if (empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
