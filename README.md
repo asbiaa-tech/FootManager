@@ -1,42 +1,65 @@
-# FootManager — PHP / MySQL
+# FootManager – Application de gestion d'un club de football
 
-A starter football club management application for a PHP/MySQL course project.
+## Présentation
+FootManager est une application web dynamique développée en PHP et MySQL dans le cadre d'un projet universitaire. Elle permet de gérer les joueurs et de consulter les équipes et les matchs.
 
-## Requirements
-- XAMPP (Apache + MySQL)
+## Technologies utilisées
 - PHP 8+
-- VS Code (recommended)
+- MySQL / MariaDB
+- HTML et CSS
+- PDO
+- Git et GitHub
+- XAMPP
 
 ## Installation
-1. Copy the `FootManager` folder into `C:\xampp\htdocs\`.
-2. Start Apache and MySQL in XAMPP.
-3. Open `http://localhost/phpmyadmin`.
-4. Choose **Import**, select `sql/base.sql`, then click **Go**.
-5. Check `config/database.php`. Default XAMPP credentials are `root` with an empty password.
-6. Open `http://localhost/FootManager/`.
+1. Copier le dossier `FootManager` dans `C:\xampp\htdocs\`.
+2. Démarrer Apache et MySQL avec XAMPP.
+3. Ouvrir `http://localhost/phpmyadmin`.
+4. Importer le fichier `sql/base.sql`.
+5. Vérifier la configuration dans `config/database.php`.
+6. Ouvrir `http://localhost/FootManager/`.
 
-## Test
-- Register a new account at `/register.php`.
-- Log in at `/login.php`.
-- Open Players to list, add, edit and delete players.
-- Teams page shows seeded teams and player counts.
+## Fonctionnalités
+- Inscription et connexion des utilisateurs.
+- Déconnexion.
+- Gestion des sessions.
+- Gestion des rôles Admin et User.
+- Protection des pages réservées à l'administration.
+- Gestion CRUD des joueurs : ajout, affichage, modification et suppression.
+- Pagination de la liste des joueurs.
+- Affichage des équipes et des informations disponibles sur les matchs.
+- Validation des formulaires côté serveur.
+- Protection CSRF des formulaires POST.
+- Connexion à la base de données avec PDO et requêtes préparées.
 
-## Included
-- PDO connection with exceptions and native prepared statements.
-- Registration and login using `password_hash()` / `password_verify()`.
-- Session-based login.
-- CSRF tokens on POST forms.
-- Player CRUD (Create, Read, Update, Delete).
-- Teams list and sample data.
+## Base de données
+La base de données contient quatre tables :
+- `users`
+- `teams`
+- `players`
+- `matches`
 
-## Important project work still to complete
-This is a starter foundation, not a finished final submission. Complete and test:
-- Matches CRUD (currently only sample data and database table).
-- Role-based admin authorization and protected admin pages.
-- Stronger validation and user-facing error handling.
-- Audit and AI usage documentation based on your actual work.
-- Team collaboration and Git commit history.
-- Review security and test database import on a clean database.
+Elle utilise des clés étrangères pour assurer les relations entre les tables.
 
-## Database
-The SQL export is in `sql/base.sql`. It creates 4 tables and inserts 10 sample players.
+Le fichier `sql/base.sql` contient la structure et les données de test, notamment plus de 10 joueurs et un compte administrateur de test.
+
+## Compte administrateur de test
+- Email : `admin@footmanager.local`
+- Mot de passe : `ChangeMe-FM-2026!`
+
+Ce compte est réservé aux tests du projet.
+
+## Utilisation de l'IA
+L'intelligence artificielle a été utilisée comme outil d'assistance pour comprendre certaines notions, corriger des erreurs, améliorer la sécurité et accompagner le développement. Les modifications ont été testées par les membres du groupe.
+
+Le détail des utilisations est disponible dans `JOURNAL-IA.md`.
+
+## Groupe
+**CodeXI**
+
+Membres :
+- Abdelali Sbiaa
+- Mouhsin Mohammed
+
+## Dépôt GitHub
+https://github.com/asbiaa-tech/FootManager

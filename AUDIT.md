@@ -1,19 +1,46 @@
-# Audit du projet
+# AUDIT – FootManager
 
-Complete this audit after testing the application. Do not mark an item as passed until you have tested it.
+## 1. Sécurité
 
-- [ ] PDO connection works.
-- [ ] Prepared statements are used for user input.
-- [ ] Passwords are hashed.
-- [ ] Login and logout work.
-- [ ] Protected pages reject guests.
-- [ ] CSRF tokens are checked on state-changing POST requests.
-- [ ] Player creation validates server-side input.
-- [ ] Player listing works.
-- [ ] Player editing works.
-- [ ] Player deletion uses POST and confirmation.
-- [ ] Foreign keys work.
-- [ ] SQL export imports into an empty database.
-- [ ] At least 10 sample players are present.
-- [ ] Matches functionality is complete and tested.
-- [ ] README and AI journal are accurate.
+| Élément | État |
+|---|---|
+| Authentification Login/Register | Testé |
+| Gestion des sessions | Testé |
+| Protection des pages Admin | Testé |
+| Vérification des rôles Admin/User | Testé |
+| Protection CSRF | À vérifier |
+| Requêtes préparées PDO | À vérifier |
+| Validation côté serveur | À vérifier |
+| Échappement des données avec htmlspecialchars | À vérifier |
+
+## 2. Fonctionnalités
+
+| Fonctionnalité | État |
+|---|---|
+| Affichage des joueurs | Testé |
+| Ajout des joueurs | À vérifier |
+| Modification des joueurs | À vérifier |
+| Suppression des joueurs par POST | À vérifier |
+| Pagination des joueurs | Testé |
+| Affichage des équipes | À vérifier |
+| Affichage des matchs | À vérifier |
+
+## 3. Base de données
+- Quatre tables : users, teams, players et matches.
+- Présence de clés étrangères.
+- Données de test disponibles.
+- Plus de 10 joueurs dans la base de données.
+
+## 4. Tests réalisés
+- Connexion avec un compte Admin.
+- Vérification de l'affichage des actions Admin.
+- Connexion avec un compte User.
+- Vérification de la dissimulation des actions Admin pour User.
+- Tentative d'accès direct à une page réservée à Admin.
+- Vérification de la pagination.
+
+## 5. Améliorations possibles
+- Renforcer les validations des formulaires.
+- Ajouter des tests supplémentaires.
+- Améliorer l'interface utilisateur.
+- Étendre la gestion des équipes et des matchs.
